@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>敲敲脆 · 住在 StickS3 里的编程搭子</title><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACACAMAAADJcvCfAAAAGFBMVEVMaXE6HBn/11L/ohkh17X/763/dUIQjpSUl7jzAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAY9JREFUeJztmVGOgzAMBXlJu9z/xqtIRLIsJzFsWljnzV9THEajQlG7bYQQQgh5HDDYngIoF60cACSDRwiCctHKoSH2CEFQLlo5DMRuFQTlLgKWuwhYLlo5NMTywa2CoFy0chBi7wPKeWC5WdUKj7gJUy50ubdT7KuClAtXDifEsvEA8FFByoUrh4FYVjK9h87pkpRbolxyXAC9C2WqIOXClYPzBxsvUwUpF64cJotNFaRcuHJQYvVL+6oQ1PyfBCmXo5eDIl0Uk/OU87BOORhirdcjevOXBCmXopWDcfO1TphOyPXWTglSDiuU+zSZckuXgxL7EfROAMdF1NvXJUi5FK0cjA29coUzD6PWvl1ByoUuBwfpJJ59KLdWOQhegpYMnKK9+bK/XjcFKRe23Mugbq7/jIM4vnfh1Pdb85Rbu5xm3/d99IH20Jq31im3TrlCPVieWK7JQclIrCLntVRXjHKhyxXkxnVASsk1uW6RHfOacgzl8hLlCq2NvwEOthaUC1mughvYvFBO8e/K/QKyd1uxKwvlaAAAAABJRU5ErkJggg==">
+<style>
+*{box-sizing:border-box} :root{--ink:#35251f;--orange:#ff7736;--butter:#ffcf48;--paper:#fffbed;--line:3px solid var(--ink);--mono:Consolas,'Courier New',monospace}
+body{margin:0;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;background:#fff7da}button,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{padding:0;border:0;background:none;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:.62em;transition:transform .14s,box-shadow .14s,background-color .16s}button:focus-visible,select:focus-visible{outline:3px dashed #118885;outline-offset:5px}svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}img,canvas{image-rendering:pixelated}header{border-bottom:var(--line);background:var(--paper);z-index:4;position:relative}.top{width:min(90%,1570px);height:clamp(74px,9.3vh,100px);margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-size:clamp(22px,1.8vw,33px);gap:.35em;letter-spacing:-.05em;-webkit-text-stroke:.7px}.logo img{width:1.68em}nav,.tools,.row,.pager,.levels{display:flex;align-items:center}nav{gap:clamp(24px,3.1vw,62px)}nav button{font-size:clamp(16px,1.23vw,22px);position:relative;isolation:isolate;padding:8px 1px}nav button:after{content:"";position:absolute;bottom:5px;height:32%;background:#ffcd47;left:-5px;right:-5px;z-index:-1;transform:scaleX(0) rotate(-2deg);transition:transform .18s}nav button[aria-current]:after,nav button:hover:after{transform:scaleX(1) rotate(-2deg)}.tools{gap:14px}.square,.btn,select,.levels button{background:var(--paper);border:var(--line);box-shadow:3px 4px 0 var(--ink);border-radius:10px}.square{width:43px;height:42px;font-size:17px;border-width:2.5px;box-shadow:2px 3px var(--ink)}.btn{padding:0 1.4em;height:3.1em;font-size:clamp(17px,1.3vw,23px);white-space:nowrap}.primary,.active,.levels button.chosen{background:var(--butter)}.btn:hover,.square:hover,.levels button:hover{transform:translate(-1px,-3px);box-shadow:4px 6px var(--ink);background:#ffdf86}.btn:active,.square:active,.levels button:active{transform:translate(2px,3px);box-shadow:0 0}.scene{position:relative;min-height:calc(100svh - clamp(74px,9.3vh,100px) - 3px);isolation:isolate;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#fff3ce88 1px,transparent 1px),linear-gradient(90deg,#fff3ce88 1px,transparent 1px),linear-gradient(#fff9e7,#ffefc2 76%,#ffe7a9);background-size:32px 32px,32px 32px,100% 100%}
+#land{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.deck{width:min(84%,1450px);margin:auto;display:grid;grid-template-columns:46% 50%;gap:4%;align-items:center;padding:clamp(74px,12vh,160px) 0 clamp(115px,21vh,280px)}
+h1,h2,h3,p{margin:0}.tag{font:900 clamp(15px,1.2vw,23px) var(--mono);letter-spacing:.04em;display:flex;align-items:center;gap:.7em}.tag:before{content:"";display:block;width:.7em;height:.7em;background:#38c29b;border:2px solid var(--ink);box-shadow:2px 2px var(--ink)}
+h1{font-size:clamp(84px,8.48vw,155px);letter-spacing:-.065em;line-height:1.16;margin:.16em 0 .23em -.025em;font-weight:1000;-webkit-text-stroke:.037em var(--ink);text-shadow:0 .064em #ffab37;display:flex;align-items:center;gap:.21em}
+.heart{width:.55em;height:.51em;align-self:flex-start;margin-top:.04em;animation:hop 2.4s steps(4) infinite}
+h2{font-size:clamp(34px,3.8vw,70px);letter-spacing:-.045em;line-height:1.26;margin:.42em 0 .35em;font-weight:1000;-webkit-text-stroke:.02em}h3{font-size:clamp(23px,2.18vw,40px);letter-spacing:.01em;line-height:1.35;font-weight:950;-webkit-text-stroke:.02em}p{font-size:clamp(17px,1.37vw,25px);line-height:1.85;color:#604334;margin-top:.83em;font-weight:500}p strong{color:#37241f}.row{gap:1.1em;flex-wrap:wrap;margin-top:clamp(22px,3.9vh,52px)}.small{font-size:clamp(14px,1.08vw,20px);line-height:1.7;margin-top:1.3em;font-weight:600}.small:empty{display:none}.small button{text-decoration:underline;text-underline-offset:4px}.small button:hover{color:#b93805}
+.device{position:relative;width:100%;container-type:inline-size;transform:translateY(3%)}.float{transform:rotate(-5deg);position:relative;animation:float 5s ease-in-out infinite}.case{position:relative;aspect-ratio:1.86;border:.78cqw solid #31211d;border-radius:6cqw;background:#ff813b;box-shadow:inset 0 1.1cqw #ffbb6e,inset 0 -1.4cqw #ea5421,0 1.55cqw #b6461f,0 2.32cqw #30221e,1.3cqw 3.6cqw #783d2024}.bezel{position:absolute;left:3.5%;top:7%;width:79%;height:85%;background:#282333;border:.65cqw solid #30201b;border-radius:3.2cqw;box-shadow:0 .56cqw #ffb067,inset 0 .65cqw #514148;display:grid;place-items:center}.display{width:93%;aspect-ratio:16/9;background:#101c31;box-shadow:0 0 0 .45cqw #130f1b;border-radius:1.4cqw;overflow:hidden}.display canvas{width:100%;display:block}.side{position:absolute;right:1.2%;top:11%;bottom:12%;width:15.4%;display:flex;justify-content:space-between;flex-direction:column;align-items:center}.lamp{width:2.1cqw;height:2.1cqw;background:#82f59b;border:.45cqw solid;box-shadow:0 .3cqw #ffbd78;border-radius:50%}.aKey{background:#433740;border:.62cqw solid #2b1d1c;box-shadow:inset 0 .6cqw #786469,0 .9cqw #231c22,0 1.42cqw #ffbb70;width:10.6cqw;height:10.6cqw;border-radius:50%;font:bold 4.4cqw var(--mono);color:#fff1cf}.aKey:active{transform:translateY(.75cqw);box-shadow:0 .45cqw #241c1c}.vents{background:repeating-linear-gradient(90deg,#612e20 0, #612e20 1cqw,transparent 1cqw,transparent 2cqw);height:3.6cqw;width:7cqw;border-radius:.4cqw}.stamp{position:absolute;bottom:.68cqw;left:7%;font:900 2cqw/1 var(--mono);letter-spacing:.12em;color:#672911}.bKey{position:absolute;left:13%;height:5.6cqw;top:-4.8cqw;width:13cqw;font:900 2.7cqw var(--mono);background:#53434a;box-shadow:inset 0 .55cqw #88706a;color:ivory;border:.7cqw solid #321f1d;border-radius:1.8cqw 1.8cqw 0 0;z-index:-1;align-items:flex-start}.bKey:active{transform:translateY(1cqw)}
+.bubble{position:absolute;top:-16.5cqw;right:5cqw;background:#fffef4;font-size:clamp(15px,3.1cqw,30px);font-weight:900;border:.55cqw solid;padding:.5em 1em;box-shadow:.66cqw .66cqw;border-radius:2cqw;animation:hop 2.9s steps(6) infinite}.bubble:after{content:"";position:absolute;bottom:-1.51cqw;left:23%;width:2.55cqw;height:2.55cqw;background:#fffef4;border:solid var(--ink);border-width:0 .55cqw .55cqw 0;transform:rotate(45deg)}
+.spark{position:absolute;width:8%;height:auto;stroke:none}.s1{top:-22%;left:-6%}.s2{left:97%;bottom:0;width:6%}.s3{bottom:-22%;left:9%;width:5%}
+.pager{position:absolute;bottom:clamp(45px,10vh,150px);left:50%;transform:translateX(-50%);gap:1.2em;justify-content:center}.pager div{display:flex;gap:10px}.pager div button{width:13px;height:13px;border:2px solid;border-radius:3px;background:#fffdf2}.pager div button.on{background:#ff893b;width:31px}.pager .square{width:38px;height:38px}
+.levels{gap:12px;margin:24px 0 10px}.levels button{width:clamp(48px,5.4vw,82px);height:56px;display:flex;flex-direction:column;gap:.2em;font:900 18px var(--mono);border-width:2px}.levels small{font-size:13px}.compact .btn{font-size:clamp(16px,1.2vw,22px);padding:0 .94em}.row select{height:3.1em;font-weight:bold;padding:0 32px 0 12px;appearance:none;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='12'%3E%3Cpath fill='%2335251f' d='M1 3h12l-6 7z'/%3E%3C/svg%3E") right 12px center no-repeat;font-size:clamp(16px,1.2vw,22px)}button:disabled,select:disabled{opacity:.62;cursor:default}
+dialog{max-width:min(94%,640px);border:var(--line);border-radius:20px;background:var(--paper);color:var(--ink);padding:clamp(25px,4vw,44px);box-shadow:7px 8px var(--ink)}dialog::backdrop{background:#2515278c}dialog h2{font-size:30px;margin:0 0 28px}dialog h3{font-size:19px;margin-top:18px}dialog p{font-size:16px;line-height:1.65;margin-top:.45em}dialog .square{position:absolute;right:20px;top:20px}
+.enter{animation:enter .35s ease-out}.shake{animation:shake .33s linear 2}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}@keyframes float{0%,100%{transform:rotate(-5deg) translateY(-1.6%)}50%{transform:rotate(-4deg) translateY(1.6%)}}@keyframes hop{50%{translate:0 -5px}}@keyframes shake{25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+@media(max-width:1080px){.deck{width:88%;grid-template-columns:48% 48%}.btn{padding:0 1em}.compact .row{gap:10px}.row select,.compact .btn{font-size:15px}.compact .btn{padding:0 .8em}.top{width:93%}nav{gap:22px}h1{font-size:8.5vw}}
+@media(max-width:850px){.top{height:auto;padding:12px 0 10px;flex-wrap:wrap;row-gap:7px;width:91%}.tools{gap:10px}.square{width:36px;height:35px;font-size:15px}nav{order:4;width:100%;justify-content:space-between;gap:0}nav button{font-size:clamp(14px,3.3vw,17px);letter-spacing:-.04em}.scene{min-height:calc(100svh - 107px)}.deck{display:flex;flex-direction:column;gap:clamp(65px,12vw,90px);text-align:center;padding:32px 0 149px;width:94%}.device{width:min(83vw,470px)}.tag,.row,.levels{justify-content:center}h1{justify-content:center;font-size:clamp(64px,15vw,90px);padding-left:.5em;margin:.1em 0 .22em}.tag{font-size:14px}h2{font-size:clamp(31px,6.6vw,44px)}p{font-size:clamp(16px,3.6vw,18px);line-height:1.63}.pager{bottom:48px}.btn{font-size:16px}.row{margin-top:18px}.bubble{font-size:14px;top:-18cqw}.levels{gap:9px;margin:16px 0}.levels button{width:54px}.small{margin-top:14px}.compact .row{gap:9px}.compact .btn{font-size:14px;padding:0 .62em}.row select{font-size:14px;padding-left:6px;padding-right:25px;background-position:right 6px center}.compact p{padding:0 6px}.small{max-width:92vw;margin-inline:auto}}
+@media(min-width:851px) and (max-aspect-ratio:2/2){.deck{padding-bottom:23vh}}
+@media(min-width:851px) and (min-aspect-ratio:19/10){.deck{width:min(85%,198vh);padding:12vh 0 20vh}h1{font-size:16vh}h2{font-size:7.2vh}h3{font-size:4.2vh}p{font-size:clamp(16px,2.8vh,22px)}.row{margin-top:20px}.pager{bottom:6vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><div class="top"><button class="logo" onclick="go(0)"><img alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACACAMAAADJcvCfAAAAGFBMVEVMaXE6HBn/11L/ohkh17X/763/dUIQjpSUl7jzAAAAAXRSTlMAQObYZgAAAAlwSFlzAAAD6AAAA+gBtXtSawAAAY9JREFUeJztmVGOgzAMBXlJu9z/xqtIRLIsJzFsWljnzV9THEajQlG7bYQQQgh5HDDYngIoF60cACSDRwiCctHKoSH2CEFQLlo5DMRuFQTlLgKWuwhYLlo5NMTywa2CoFy0chBi7wPKeWC5WdUKj7gJUy50ubdT7KuClAtXDifEsvEA8FFByoUrh4FYVjK9h87pkpRbolxyXAC9C2WqIOXClYPzBxsvUwUpF64cJotNFaRcuHJQYvVL+6oQ1PyfBCmXo5eDIl0Uk/OU87BOORhirdcjevOXBCmXopWDcfO1TphOyPXWTglSDiuU+zSZckuXgxL7EfROAMdF1NvXJUi5FK0cjA29coUzD6PWvl1ByoUuBwfpJJ59KLdWOQhegpYMnKK9+bK/XjcFKRe23Mugbq7/jIM4vnfh1Pdb85Rbu5xm3/d99IH20Jq31im3TrlCPVieWK7JQclIrCLntVRXjHKhyxXkxnVASsk1uW6RHfOacgzl8hLlCq2NvwEOthaUC1mughvYvFBO8e/K/QKyd1uxKwvlaAAAAABJRU5ErkJggg==">敲敲脆</button><nav aria-label="切换场景"></nav><div class="tools"><button class="square" id="sound" aria-label="开启音效"></button><button class="square" id="full" aria-label="全屏展示"></button></div></div></header>
+<main class="scene"><canvas id="land" aria-hidden="true"></canvas><div class="deck"><section id="copy"></section>
+<div class="device">
+<div class="float"><button class="bKey" title="切换场景" aria-label="B 键，切换场景" id="B">B</button>
+<div class="case"><div class="bezel"><button class="display" aria-label="摸摸小脆" onclick="react(0)"><canvas id="screen" width="240" height="135"></canvas></button></div>
+<div class="side"><i class="lamp"></i><button class="aKey" id="A" aria-label="短按摸头，长按投喂">A</button><i class="vents"></i></div><div class="stamp">M5Stack · StickS3</div></div></div>
+<div class="bubble" id="say" aria-live="polite"></div></div></div>
+<div class="pager"><button class="square" id="back" title="上一个场景（←）" aria-label="上一个场景" onclick="go(page-1)"></button><div id="dots"></div><button class="square" id="next" title="下一个场景（→）" aria-label="下一个场景" onclick="go(page+1)"></button></div></main>
+<dialog id="info"><button class="square" aria-label="关闭" onclick="this.closest('dialog').close()">✕</button><h3>实机相册</h3><p>待机打盹 · 按键互动 · 番茄钟 · AI 统计</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><img loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px" alt="敲敲脆实机照片 1" src="photos/01-sleep.jpg"><img loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px" alt="敲敲脆实机照片 2" src="photos/02-touch.jpg"><img loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px" alt="敲敲脆实机照片 3" src="photos/03-focus.jpg"><img loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px" alt="敲敲脆实机照片 4" src="photos/04-stats.jpg"></div><h2>小脆是怎么工作的？</h2>
+<h3>Qoder 发出信号</h3><p>提交问题时，Qoder 的 Hook 触发电脑端脚本。脚本通过 USB 串口发送 WORKING，回复结束时发送 DONE。小脆只接收状态信号，无需读取对话内容。</p>
+<h3>StickS3 让小脆动起来</h3><p>开发板收到信号就切换像素动画，同时记录用时。按键可以摸头和投喂，板载运动传感器能感知摇晃。专注倒计时独立运行，任务数和专注记录保存在板上。</p>
+<h3>如何体验？</h3><p>用 ← → 切换场景，按 F 进入或退出全屏。网页用固件原画模拟任务和按键，B 键在网页里切换场景。8 秒演示会加速展示长任务动画，统计与实机分别保存。</p>
+<h3>网页操作</h3><p>A 键短按摸头，长按 0.8 秒喂食。专注页短按 A 控制计时，长按重置。B 键单击切页，双击模拟 AI 任务或切换待机中的专注预设，长按切换声音。</p><p>网页使用模拟事件。完成记录保存在当前浏览器，刷新会结束进行中的计时。演示番茄钟不计经验。</p></dialog>
+<script>
+const $=id=>document.getElementById(id),q=s=>document.querySelector(s);
+function world(){
+const c=$('land'),g=c.getContext('2d'),m=innerWidth<=850,u=m?3:Math.max(3,Math.round(innerWidth/380)),w=c.width=Math.round(c.offsetWidth/u),h=c.height=Math.round(c.offsetHeight/u);
+let seed=42,r=()=> (seed=seed*16807%2147483647)/2147483647;
+function box(x,y,a,b,color){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),a,b)}
+function puff(x,y,s){
+g.save();g.translate(Math.floor(x),Math.floor(y));g.scale(s,s);
+for(let [offset,color] of [[1,'#ffdfaa'],[0,'#fffef4']]){
+for(let [a,b,d] of [[0,2,37],[3,5,31],[7,7,22],[12,10,10],[14,11,6],[24,9,5],[29,6,3],[39,1,3]])box(a,-b+offset,d,b,color)}
+g.restore()}
+puff(-13,h*.24,1);puff(w*.36,h*.11,.8);puff(w-23,h*.36,1);puff(w*.72,h*.65,.62);puff(m?-22:w*.02,h*.73,1);puff(w*.91,h*.14,.54);
+const ground=h-(m?8:Math.min(14,Math.round(h*.057)));
+function mounds(base,radius,light,shade,dark,n){
+for(let i=0;i<n+1;i++){
+let x=Math.round(i*w/n),rad=Math.round(radius*(.6+r()*.65)),top=base-Math.round(rad*(i===0||i===n?.86:.35+r()*.28));
+for(let j=-rad;j<=rad;j+=2){let y=top+Math.round(Math.abs(j/rad)**2*rad*.66/2)*2;
+box(x+j,y,2,h-y,light);box(x+j,y+2,2,h-y,shade);if(j>rad*.25)box(x+j,y+5+Math.round((rad-j)*.23),2,h-y,dark);
+if(r()<.24)box(x+j,y+4+Math.floor(r()*4),1,1,light)}
+}}
+mounds(ground+2,m?19:Math.min(36,Math.round(h*.163)),'#c9e6bd','#b3daba','#a0cfae',m?5:10);
+mounds(ground+2,m?12:20,'#9dd691','#82c999','#6cbc8c',m?8:17);
+function tree(x,y,s){
+g.save();g.translate(Math.round(x),y);g.scale(s,s);
+const colors=['#35695a','#4c9269','#62b973','#95d46d','#cced87'];
+box(-2,-12,5,13,'#664425');box(-1,-8,2,9,'#ca8044');
+for(let [a,b] of [[-6,-14],[5,-15],[0,-22],[-1,-17]]){
+for(let i=0;i<5;i++)for(let j=-6+i;j<=6-i;j++){
+let l=Math.abs(j)>4-i?Math.max(2,5-i):7-i;
+box(a+j-(i>2?1:0),b-i-l,1,l*2+1,colors[i])}
+}
+g.restore()}
+tree(w*.028,ground,1.12);tree(w*.965,ground,1.35);if(!m){tree(w*.918,ground,.78);tree(w*.085,ground,.64)}
+for(let x=0;x<w;x+=2){
+let t=ground-Math.floor(r()*2);
+box(x,t,2,22,'#955538');box(x,t+1,2,18,r()<.4?'#ce8047':'#dd9255');box(x,t-1,2,5,'#40744e');box(x,t,2,2,'#bedf60');box(x,t+2,2,Math.round(r()*3)+1,'#78b447');
+if(r()<.28)box(x,t+6+Math.floor(r()*6),2,1,'#a65e3b')
+if(r()<.37)box(x,t-2,1,2,'#7eb449');if(r()<.18){box(x,t-4,1,4,'#458454');box(x-1,t-2,1,1,'#6daa47');let color=['#fffced','#ff8051','#ffcf40'][Math.floor(r()*3)];box(x-1,t-5,3,1,color);box(x,t-6,1,3,color);box(x,t-5,1,1,'#da8a35')}
+}
+}
+new ResizeObserver(world).observe(q('.scene'));world();
+
+const icon=(d,fill='none')=>'<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:'+fill+'"><path d="'+d+'"/></svg>',play=icon('M6 4v16l13-8Z','currentColor'),code=icon('M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18'),volume=icon('M3 9h4l5-5v16l-5-5H3Z M16 8q4 4 0 8m3-11q7 7 0 14'),mute=icon('M3 9h4l5-5v16l-5-5H3Z M16 9l6 6m0-6-6 6'),maxi=icon('M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'),mini=icon('M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5');
+const heart='<svg class="heart" viewBox="0 0 13 12" shape-rendering="crispEdges" style="stroke:none"><path fill="#38231e" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/><path fill="#ff6145" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1Z"/><path fill="#fff4bb" d="M3 2h2v1H3v2H2V3h1z"/></svg>';
+for(let k=1;k<4;k++)q('.device').insertAdjacentHTML('beforeend','<svg class="spark s'+k+'" viewBox="0 0 13 15" shape-rendering="crispEdges"><path fill="#39271e" d="M6 0h1v3h1v2h2v1h3v3h-3v1H8v2H7v3H6v-3H5v-2H3V9H0V6h3V5h2V3h1Z"/><path fill="#ffca33" d="M6 4h1v2h2v1h3v1H9v1H7v2H6V9H4V8H1V7h3V6h2z"/></svg>');
+const names=['认识小脆','AI 联动','桌宠互动','专注计时','成长图鉴'],xp=[0,20,60,120,200],deco=['初见','星星','眼镜','勋章','皇冠'];
+q('nav').innerHTML=names.map((n,i)=>'<button onclick="go('+i+')">'+n+'</button>').join('');
+$('dots').innerHTML=names.map((n,i)=>'<button aria-label="'+n+'" onclick="go('+i+')"></button>').join('');
+$('back').innerHTML=icon('M15 5l-7 7 7 7');$('next').innerHTML=icon('M9 5l7 7-7 7');
+const now=()=>Date.now(),fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+let page=0,level=0,effect=-1,start=0,sound=false,audio,run=0,count=0,done=0,earned=0,mode=0,timer='ready',end=0,left=30000;
+const modes=[[30,10],[1500,300],[3000,600]],say=['喜欢！再摸一下','咔嚓，真好吃！','哎呀，转晕啦！','快把我翻回来！'];
+function tone(hz=700,t=.09){if(!sound)return;try{audio=audio||new AudioContext();audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.034,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+t);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+t)}catch{}}
+function tool(id,ico,label){$(id).innerHTML=ico;$(id).title=label;$(id).setAttribute('aria-label',label)}
+tool('sound',mute,'打开音效');$('sound').onclick=()=>{sound=!sound;tool('sound',sound?volume:mute,sound?'关闭音效':'打开音效');tone()};
+function fullUpdate(){tool('full',document.fullscreenElement?mini:maxi,document.fullscreenElement?'退出全屏':'全屏展示 (F)')}
+document.onfullscreenchange=fullUpdate;fullUpdate();$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('当前窗口不支持全屏，请在浏览器中打开后按 F11。')}};
+const storageKey = 'qiaoqiaocui.stats.v1';
+let sessions = 0;
+let persistent = true;
+function saveStats() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({count, earned, sessions}));
+  } catch {
+    persistent = false;
+  }
+}
+try {
+  const stats = JSON.parse(localStorage.getItem(storageKey));
+  if (stats && [stats.count, stats.earned, stats.sessions].every(v => Number.isSafeInteger(v) && v >= 0)) {
+    ({count, earned, sessions} = stats);
+  }
+} catch {
+  persistent = false;
+}
+function actualLevel() {
+  return xp.filter(min => min <= count * 2 + earned).length - 1;
+}
+function clearStats() {
+  if (!confirm('清除浏览器里的 AI 任务、专注和经验记录？')) return;
+  count = earned = sessions = done = 0;
+  saveStats();
+  go(4);
+}
+function go(i){
+page=(i+5)%5;effect=-1;tone(560+page*90);
+[...q('nav').children].forEach((el,j)=>{if(j===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');$('dots').children[j].classList.toggle('on',j===page)});
+let body=[
+'<div class="tag">Qoder × M5Stack StickS3</div><h1>敲敲脆'+heart+'</h1><h3>住在开发板里的 AI 编程搭子</h3><p>Qoder 开工，小脆就跟着敲键盘。<br>回复一完成，它就跳起来提醒你。</p><div class="row"><button class="btn primary" onclick="go(1);task()">'+play+'开始演示</button><button class="btn" onclick="$(\'info\').showModal()">'+code+'实机与操作</button></div>',
+'<div class="tag">Qoder Hooks × USB</div><h2>回复好了，叫我一声</h2><p>不用反复切回聊天窗口。小脆收到任务就开始计时，回复结束时，它会跳起来报喜。</p><div class="row"><button class="btn primary" id="job" onclick="task()"></button><button class="btn" onclick="go(2)">和它玩玩</button></div><p class="small" id="report"></p>',
+'<div class="tag">StickS3 × IMU</div><h2>小脆，休息一下！</h2><p>短按 A 键摸摸头，长按就能喂它一块饼干。<br>摇一摇开发板，看看它有什么反应。</p><div class="row"><button class="btn primary" onclick="react(0)">摸摸头</button><button class="btn" onclick="react(1)">喂饼干</button><button class="btn" onclick="react(2)">摇一摇</button></div><p class="small">还有一个彩蛋，试试 <button onclick="react(3)">把它倒过来</button>。</p>',
+'<div class="tag">AI Timer + Pomodoro</div><h2>等回复时，专心读书</h2><p>小脆帮你倒数专注时间，同时记录 AI 用时。<br>回复到了，专注倒计时继续走。</p><div class="row"><select id="preset" aria-label="选择专注时长" onchange="mode=+this.value;resetTimer()"><option value="0">演示 30 秒</option><option value="1">专注 25 分钟</option><option value="2">专注 50 分钟</option></select><button class="btn primary" id="clock" onclick="primary()"></button><button class="btn" onclick="resetTimer()">重置</button></div><p class="small"><button onclick="task()" id="job"></button>　<span id="hint"></span></p>',
+'<div class="tag">Level Up!</div><h2>你在进步，小脆也在</h2><p>每轮 AI 回复结束，积累 <strong>2 XP</strong>。<br>正式专注每满 25 分钟，再攒 <strong>10 XP</strong>。</p><div class="levels">'+xp.map((x,i)=>'<button onclick="pick('+i+')">Lv.'+(i+1)+'<small>'+x+' XP</small></button>').join('')+'</div><p class="small"><span id="points"></span> · 点击等级预览装扮　<button onclick="clearStats()">清空记录</button></p><div class="row"><button class="btn primary" onclick="go(0)">回到首页</button><button class="btn" onclick="$(\'info\').showModal()">实机与操作</button></div>'
+];
+$('copy').className=(page>1?'compact':'')+' ';$('copy').innerHTML=body[page];void $('copy').offsetWidth;$('copy').classList.add('enter');
+key.title=page===3?'控制番茄钟':'短按摸头，长按投喂';key.setAttribute('aria-label',key.title);if(page===3)$('preset').value=mode;if(page===4)pick(actualLevel());update();
+}
+function pick(l){level=l;[...q('.levels').children].forEach((b,i)=>b.classList.toggle('chosen',l===i));tone(660+l*110);update()}
+function task(){if(!run){effect=-1;run=now();tone(880);update()}}
+function react(i){effect=i;start=now();tone([1046,490,330,240][i]);if(i===2){const d=q('.device');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake')}update()}
+let pressed=0;const key=$('A');key.onpointerdown=e=>{pressed=now();key.setPointerCapture(e.pointerId)};key.onpointercancel=()=>pressed=0;
+key.onclick = e => {
+  const held = pressed && e.detail !== 0 && now() - pressed >= 800;
+  pressed = 0;
+  if (page === 3) held ? resetTimer() : primary();
+  else react(held ? 1 : 0);
+};
+const sideKey = $('B');
+let sideDown = 0, pending = null;
+sideKey.title = '单击切页，双击演示任务或切换专注预设，长按切换声音';
+sideKey.oncontextmenu = e => e.preventDefault();
+sideKey.onpointerdown = e => {
+  sideDown = now();
+  sideKey.setPointerCapture(e.pointerId);
+};
+sideKey.onpointercancel = () => sideDown = 0;
+sideKey.onclick = e => {
+  const held = sideDown && e.detail !== 0 && now() - sideDown >= 800;
+  sideDown = 0;
+  if (held) {
+    $('sound').click();
+  } else if (pending !== null) {
+    clearTimeout(pending);
+    pending = null;
+    if (page === 3) {
+      if (timer === 'ready') {
+        mode = (mode + 1) % modes.length;
+        $('preset').value = mode;
+        resetTimer();
+      }
+    } else {
+      go(1);
+      task();
+    }
+  } else {
+    pending = setTimeout(() => {
+      pending = null;
+      go(page+1);
+    },400);
+  }
+};
+key.oncontextmenu=e=>e.preventDefault();
+document.addEventListener('keydown',e=>{if($('info').open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(page+(e.key==='ArrowRight'?1:-1))}
+if(e.key.toLowerCase()==='f')$('full').click()});
+function resetTimer(){timer='ready';left=modes[mode][0]*1000;update()}
+function primary(){
+if(timer==='break'){resetTimer();return}
+if(timer==='running'){left=Math.max(0,end-now());timer='paused'}else{end=now()+left;timer='running'}tone();update()}
+function put(id,str){if($(id)&&$(id).textContent!==str)$(id).textContent=str}
+function update(){
+let n=now(),t=n-start;if(effect>=0&&t>[2100,2800,2300,2150][effect])effect=-1;
+if(run&&n-run>=8000){done=run+8000;run=0;count++;saveStats();tone(1046);setTimeout(()=>tone(1568),140)}
+if(timer==='running'&&n>=end){if(mode){earned+=mode*10;sessions++;saveStats()}timer='break';end+=modes[mode][1]*1000;tone(1244)}
+if(timer==='break'&&n>=end){timer='ready';left=modes[mode][0]*1000;tone()}
+let cheer=n-done<3200,sec=Math.ceil((timer==='running'||timer==='break'?Math.max(0,end-n):left)/1000);
+if($('job')){$('job').disabled=!!run;put('job',run?'模拟任务中 '+fmt((n-run)/1000):page===1?count?'再演示一轮':'模拟发送任务':'模拟 AI 任务')}
+if(page===4)put('points','Lv.'+(actualLevel()+1)+' · '+(count*2+earned)+' XP · AI '+count+' 次 / '+(count*8)+' 秒 · 专注 '+sessions+' 轮 / '+(earned*2.5)+' 分钟'+(persistent?'':'（仅本次）'));if(page===1)put('report',run?'模拟提问「用 C++ 写一个快速排序」':count?'演示记录 · '+count+' 轮回复，累计 '+count*8+' 秒，获得 '+count*2+' XP':'网页模拟一轮 8 秒的 Qoder 回复。');
+if(page===3){$('preset').disabled=timer!=='ready';put('clock',({ready:'开始',running:'暂停',paused:'继续',break:'结束休息'})[timer]);put('hint',['演示后休息 10 秒，不计经验','结束后休息 5 分钟','结束后休息 10 分钟'][mode])}
+put('say',effect>=0?say[effect]:['敲敲敲…',run?'正在写代码…':count?'搞定啦！用时 8 秒':'等你出题！','来摸摸我吧！',timer==='break'?'休息一会儿':cheer?'回复到啦！':timer==='paused'?'暂停一下':timer==='ready'?'一起读书吧！':'专心学习中…','Lv.'+(level+1)+' · '+deco[level]][page]);
+draw(n,t,sec,cheer);
+}
+const img=new Image(),pen=$('screen').getContext('2d');pen.imageSmoothingEnabled=false;
+function rect(x,y,w,h,c){pen.fillStyle=c;pen.fillRect(Math.round(x),Math.round(y),w,h)}
+function text(s,x,y,color,size=9,align='left'){pen.textAlign=align;pen.fillStyle=color;pen.font='bold '+size+'px Consolas, monospace';pen.fillText(s,x,y)}
+function pix(a,x,y,c,u=1){a.forEach((s,i)=>[...s].forEach((v,j)=>{if(v==='1')rect(x+j*u,y+i*u,u,u,c)}))}
+function draw(n,t,sec,cheer){
+const gold='#ffda59',teal='#22d7b7',cream='#fffae0',navy='#101c31';rect(0,0,240,135,navy);
+if(!img.naturalWidth)return;
+const frame=(i,z=3,x=0,y=0)=>pen.drawImage(img,0,i*45,80,45,Math.round(x),Math.round(y),80*z,45*z);
+let idle=Math.floor(n/360)%4,work=4+Math.floor(n/(run && n-run>1500 ? 90 : 150))%4,jump=8+Math.floor(n/110)%6;
+if(effect>=0){
+frame([14,t>2250?14:15+Math.floor(t/145)%2,17+Math.floor(t/150)%2,19][effect],3,effect===2?Math.sin(t/75)*7:effect===3?Math.sin(t/30)*4:0,effect===0?-Math.abs(Math.sin(t/260))*5:0);
+if(!effect)for(let i=0;i<3;i++){let f=t-i*260;if(f>=0&&f<1550)pix(['0110110','1111111','1111111','0111110','0011100','0001000'],93+i*22,32-f/54,'#ff6655',2)}
+if(effect===1&&t<2250){rect(109,98,22,20,gold);rect(107,102,26,12,gold);rect(110,100,20,16,'#7d4132');rect(114,104,3,3,cream);rect(122,111,3,3,cream)}
+if(effect===2)for(let i=0;i<4;i++)pix(['00100','00100','11111','00100','00100'],43+48*i,18+Math.sin(t/108+i)*10,gold,2);return}
+if(page===3){
+frame(timer==='break'?14:idle,2,0,36);if(timer!=='break'){
+rect(38,98,88,24,'#40211b');rect(40,100,84,20,'#ffe7a6');rect(81,99,2,23,'#854431');
+for(let i=0;i<3;i++){rect(45,104+i*5,32,1,'#96553f');rect(87,104+i*5,32,1,'#96553f')}}
+text(timer==='break'?'REST':timer==='paused'?'PAUSE':'FOCUS',10,15,gold,11);
+text(fmt(sec),120,37,teal,29,'center');text(['DEMO','25 / 5','50 / 10'][mode],230,14,cream,9,'right');text(run?'AI  '+fmt((n-run)/1000):cheer?'AI  DONE':'AI  IDLE',227,80,run||cheer?gold:cream,11,'right');
+rect(8,126,224,4,'#34405f');rect(8,126,Math.round(sec/modes[mode][timer==='break'?1:0]*224),4,teal);return}
+if(page===4){
+frame(14,3,0,4);text('LV.'+(level+1),9,16,gold,12);text(xp[level]+' XP',230,16,teal,11,'right');
+let art=[[],['00100','00100','11111','01110','01010'],['111101111','100111001','111101111'],['10001','01010','01110','11111','01110'],['000010000','100111001','111111111','011111110','011111110']];
+if(level)pix(art[level],level===4?106:185,level===4?12:69,level===2?teal:gold,3);return}
+let typing=!page||page===1&&run;
+frame(typing?work:page===1&&cheer?jump:page===2?14:idle);
+if (page === 1 && run) {
+  const elapsed = n - run;
+  if (elapsed > 2200) {
+    pix(['00100','00100','01110','11111','11111','01110'],172,28+(n%650)/52,'#6ddcff',2);
+  }
+  if (elapsed > 4300) {
+    pix(['01010','10100','00000','1111111','1111101','1111111','01110','00000','111111'],192,91,cream,3);
+  }
+  if (elapsed > 6200) {
+    pix(['0001000','0001100','0101110','0111110','1111111','1111111','0111110','0011100'],25,60,'#ff793a',3);
+    pix(['010','111','111','010'],31,72,gold,3);
+  }
+}
+if(page===2)return;
+if(!page){text('LV.'+(actualLevel()+1),9,15,gold,11);rect(208,7,21,11,cream);rect(210,9,17,7,navy);rect(229,10,2,5,cream);for(let i=0;i<3;i++)rect(211+i*5,10,4,5,teal)}
+else{text(run?'AI '+fmt((n-run)/1000):count?'DONE 00:08':'AI IDLE',8,14,teal,11);text('+'+count*2+' XP',231,14,gold,10,'right')}
+}
+img.src="data:image/png;base64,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";img.onload=update;go(0);setInterval(update,72);
+
+</script></body></html>

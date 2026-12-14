@@ -1,0 +1,15 @@
+build/
+qbuild*/
+backups/
+outputs/
+pc_bridge/logs/
+pc_bridge/state/
+.qoder/
+.vscode/
+.env*
+*.bin
+*.elf
+*.log
+*.local.json
+Thumbs.db
+.DS_Store

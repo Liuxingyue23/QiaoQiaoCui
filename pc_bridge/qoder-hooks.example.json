@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:/path/to/QiaoQiaoCui/pc_bridge/hook.ps1\" -Event working -Quiet",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:/path/to/QiaoQiaoCui/pc_bridge/hook.ps1\" -Event done -Quiet",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"C:/path/to/QiaoQiaoCui/pc_bridge/hook.ps1\" -Event idle -Quiet",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
